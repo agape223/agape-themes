@@ -1,0 +1,18 @@
+<section class="page-pad">
+  <div class="wrap">
+    <p class="breadcrumb"><a href="{{ routes.root_url }}">Home</a> / <a href="{{ blog.url }}">{{ blog.title }}</a> / {{ article.title }}</p>
+    <h1 class="page-title">{{ article.title }}</h1>
+    <p style="color:var(--ink-soft); margin-bottom:40px; text-transform:uppercase; letter-spacing:0.06em; font-size:0.78rem;">{{ article.published_at | date: '%B %d, %Y' }}{% if article.author != blank %} &middot; {{ article.author }}{% endif %}</p>
+    {%- if article.image -%}
+      <img src="{{ article.image | image_url: width: 1200 }}" alt="{{ article.image.alt | escape }}" style="border-radius:3px; margin-bottom:40px;">
+    {%- endif -%}
+    <div class="article-body">{{ article.content }}</div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Main article",
+  "settings": []
+}
+{% endschema %}

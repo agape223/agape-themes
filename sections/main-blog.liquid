@@ -1,0 +1,25 @@
+<section class="page-pad">
+  <div class="wrap">
+    <h1 class="page-title">{{ blog.title }}</h1>
+    <div class="blog-grid" style="margin-top:50px;">
+      {%- paginate blog.articles by 9 -%}
+        {%- for article in blog.articles -%}
+          <a href="{{ article.url }}" class="blog-card reveal">
+            {%- if article.image -%}
+              <img src="{{ article.image | image_url: width: 600 }}" alt="{{ article.image.alt | escape }}" loading="lazy">
+            {%- endif -%}
+            <h3>{{ article.title }}</h3>
+            <p class="meta">{{ article.published_at | date: '%B %d, %Y' }}</p>
+          </a>
+        {%- endfor -%}
+      {%- endpaginate -%}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Main blog",
+  "settings": []
+}
+{% endschema %}

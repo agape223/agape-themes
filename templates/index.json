@@ -1,0 +1,39 @@
+{
+  "sections": {
+    "hero": {
+      "type": "hero"
+    },
+    "marquee": {
+      "type": "marquee"
+    },
+    "featured_collection": {
+      "type": "featured-collection"
+    },
+    "meaning": {
+      "type": "meaning"
+    },
+    "story": {
+      "type": "story"
+    },
+    "values": {
+      "type": "values"
+    },
+    "testimonial": {
+      "type": "testimonial"
+    },
+    "newsletter": {
+      "type": "newsletter"
+    }
+  },
+  "order": [
+    "hero",
+    "marquee",
+    "featured_collection",
+    "meaning",
+    "story",
+    "values",
+    "testimonial",
+    "newsletter"
+  ],
+  "layout": "theme"
+}

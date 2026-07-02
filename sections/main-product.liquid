@@ -1,0 +1,78 @@
+<section class="page-pad">
+  <div class="wrap">
+    <p class="breadcrumb"><a href="{{ routes.root_url }}">Home</a> / {{ product.title }}</p>
+
+    <div class="product-layout">
+      <div class="product-media reveal">
+        <div class="halo">
+          {%- if product.featured_image -%}
+            <img id="ProductMainImage" src="{{ product.featured_image | image_url: width: 900 }}" alt="{{ product.featured_image.alt | default: product.title | escape }}" width="900" height="1200">
+          {%- else -%}
+            <img src="{{ 'logo.png' | asset_url }}" alt="{{ product.title | escape }}">
+          {%- endif -%}
+        </div>
+        {%- if product.images.size > 1 -%}
+          <div class="product-thumbs">
+            {%- for image in product.images -%}
+              <img src="{{ image | image_url: width: 160 }}" alt="{{ image.alt | escape }}" onclick="document.getElementById('ProductMainImage').src=this.src.replace('width=160','width=900');">
+            {%- endfor -%}
+          </div>
+        {%- endif -%}
+      </div>
+
+      <div class="product-info reveal">
+        <h1>{{ product.title }}</h1>
+
+        {%- unless product.available -%}
+          <span class="sold-out-badge">Sold out</span>
+        {%- endunless -%}
+
+        <div class="product-price">
+          {%- if product.compare_at_price > product.price -%}
+            <s>{{ product.compare_at_price | money }}</s>
+          {%- endif -%}
+          {{ product.price | money }}
+        </div>
+
+        {%- form 'product', product, class: 'product-form-tag' -%}
+          <div class="product-form">
+            {%- unless product.has_only_default_variant -%}
+              {%- for option in product.options_with_values -%}
+                <div class="form-row">
+                  <label for="option-{{ forloop.index }}">{{ option.name }}</label>
+                  <select id="option-{{ forloop.index }}" name="options[{{ option.name | escape }}]">
+                    {%- for value in option.values -%}
+                      <option value="{{ value | escape }}">{{ value }}</option>
+                    {%- endfor -%}
+                  </select>
+                </div>
+              {%- endfor -%}
+            {%- endunless -%}
+
+            <input type="hidden" name="id" value="{{ product.selected_or_first_available_variant.id }}">
+
+            <div class="form-row">
+              <label for="quantity">Quantity</label>
+              <input type="number" id="quantity" name="quantity" value="1" min="1" style="max-width:100px;">
+            </div>
+
+            <button type="submit" class="btn-primary" {% unless product.available %}disabled{% endunless %}>
+              {% if product.available %}Add to Cart{% else %}Sold Out{% endif %}
+            </button>
+          </div>
+        {%- endform -%}
+
+        <div class="product-description">
+          {{ product.description }}
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Main product",
+  "settings": []
+}
+{% endschema %}

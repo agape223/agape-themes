@@ -1,0 +1,18 @@
+<section class="page-pad">
+  <div class="wrap" style="max-width:480px;">
+    <h1 class="page-title">Activate Account</h1>
+    {%- form 'activate_customer_password' -%}
+      <div class="product-form">
+        <div class="form-row">
+          <label for="activate_password">Password</label>
+          <input type="password" name="customer[password]" id="activate_password" required style="max-width:none;">
+        </div>
+        <div class="form-row">
+          <label for="activate_password_confirmation">Confirm Password</label>
+          <input type="password" name="customer[password_confirmation]" id="activate_password_confirmation" required style="max-width:none;">
+        </div>
+        <button type="submit" class="btn-primary">Activate Account</button>
+      </div>
+    {%- endform -%}
+  </div>
+</section>

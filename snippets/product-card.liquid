@@ -1,0 +1,25 @@
+{%- comment -%}
+  Accepts: product, tag (optional string for card-tag badge)
+{%- endcomment -%}
+<a href="{{ product.url }}" class="card reveal">
+  <div class="card-media">
+    {%- if tag != blank -%}<span class="card-tag">{{ tag }}</span>{%- endif -%}
+    {%- if product.featured_image -%}
+      <img src="{{ product.featured_image | image_url: width: 600 }}" alt="{{ product.featured_image.alt | default: product.title | escape }}" loading="lazy" width="600" height="800">
+    {%- else -%}
+      <img src="{{ 'logo.png' | asset_url }}" alt="{{ product.title | escape }}" loading="lazy">
+    {%- endif -%}
+  </div>
+  <div class="card-body">
+    <h3>{{ product.title }}</h3>
+    <div class="meta">
+      <span>{{ product.type | default: 'Icon' }}</span>
+      <span class="price">
+        {%- if product.compare_at_price > product.price -%}
+          <s>{{ product.compare_at_price | money }}</s>
+        {%- endif -%}
+        {{ product.price | money }}
+      </span>
+    </div>
+  </div>
+</a>

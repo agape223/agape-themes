@@ -1,0 +1,23 @@
+<section class="section-pad meaning">
+  <div class="agape-mark">&#7936;&#947;&#940;&#960;&#951;</div>
+  <div class="meaning-inner reveal">
+    <span class="eyebrow">{{ section.settings.eyebrow }}</span>
+    <h2>{{ section.settings.heading }}</h2>
+    <p>{{ section.settings.body }}</p>
+    <span class="greek">&#7936;&#947;&#940;&#960;&#951;</span>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Meaning of Agape",
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "The name" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Agápē — the love that gives without counting the cost." },
+    { "type": "textarea", "id": "body", "label": "Body", "default": "Of the four Greek words for love, agápē is the highest: selfless, unconditional, freely given. It's the love an iconographer pours into gold leaf and pigment, and the love we hope each icon carries into your home — chosen for someone, or for yourself, with the same care." }
+  ],
+  "presets": [
+    { "name": "Meaning of Agape" }
+  ]
+}
+{% endschema %}

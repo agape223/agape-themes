@@ -1,0 +1,45 @@
+<section class="hero">
+  <div class="agape-mark">&#7936;&#947;&#940;&#960;&#951;</div>
+  <div class="hero-copy">
+    <span class="eyebrow">{{ section.settings.eyebrow }}</span>
+    <h1>{{ section.settings.heading }}</h1>
+    <p>{{ section.settings.subheading }}</p>
+    <div class="btn-row">
+      {%- if section.settings.primary_label != blank -%}
+        <a href="{{ section.settings.primary_link }}" class="btn-primary">{{ section.settings.primary_label }}</a>
+      {%- endif -%}
+      {%- if section.settings.secondary_label != blank -%}
+        <a href="{{ section.settings.secondary_link }}" class="btn-ghost">{{ section.settings.secondary_label }} &rarr;</a>
+      {%- endif -%}
+    </div>
+  </div>
+  <div class="hero-visual">
+    <div class="hero-frame halo">
+      <div class="ring-orbit"></div>
+      {%- if section.settings.image != blank -%}
+        <img src="{{ section.settings.image | image_url: width: 900 }}" alt="{{ section.settings.image.alt | default: section.settings.heading | escape }}" width="900" height="1200" loading="eager">
+      {%- else -%}
+        <img src="https://images.unsplash.com/photo-1602522894084-eb6db8d8d094?q=80&w=900&auto=format&fit=crop" alt="Orthodox icon">
+      {%- endif -%}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Hero",
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "Curated orthodox icons" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Every icon, chosen with agápē." },
+    { "type": "textarea", "id": "subheading", "label": "Subheading", "default": "Agape sources and curates authentic Orthodox icons — gold-leafed, hand-finished, and reproduction pieces alike — and brings them to homes that want a quiet, lasting kind of beauty." },
+    { "type": "image_picker", "id": "image", "label": "Hero image" },
+    { "type": "text", "id": "primary_label", "label": "Primary button label", "default": "Browse the Collection" },
+    { "type": "url", "id": "primary_link", "label": "Primary button link" },
+    { "type": "text", "id": "secondary_label", "label": "Secondary button label", "default": "What \"Agape\" Means" },
+    { "type": "url", "id": "secondary_link", "label": "Secondary button link" }
+  ],
+  "presets": [
+    { "name": "Hero" }
+  ]
+}
+{% endschema %}

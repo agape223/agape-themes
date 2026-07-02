@@ -1,0 +1,17 @@
+<section class="testimonial reveal">
+  <blockquote>&ldquo;{{ section.settings.quote }}&rdquo;</blockquote>
+  <cite>&mdash; {{ section.settings.attribution }}</cite>
+</section>
+
+{% schema %}
+{
+  "name": "Testimonial",
+  "settings": [
+    { "type": "textarea", "id": "quote", "label": "Quote", "default": "It's the first icon in our home that didn't feel out of place next to everything else we own — and it's the one guests always ask about." },
+    { "type": "text", "id": "attribution", "label": "Attribution", "default": "M. Demetriou, Sydney" }
+  ],
+  "presets": [
+    { "name": "Testimonial" }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,26 @@
+<section class="page-pad">
+  <div class="wrap">
+    <h1 class="page-title">Collections</h1>
+    <div class="grid" style="margin-top:50px;">
+      {%- for collection in collections -%}
+        <a href="{{ collection.url }}" class="card reveal">
+          <div class="card-media">
+            {%- if collection.image -%}
+              <img src="{{ collection.image | image_url: width: 600 }}" alt="{{ collection.title | escape }}" loading="lazy">
+            {%- else -%}
+              <img src="{{ 'logo.png' | asset_url }}" alt="{{ collection.title | escape }}">
+            {%- endif -%}
+          </div>
+          <div class="card-body"><h3>{{ collection.title }}</h3></div>
+        </a>
+      {%- endfor -%}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Main list collections",
+  "settings": []
+}
+{% endschema %}

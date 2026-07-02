@@ -1,0 +1,38 @@
+<section class="page-pad">
+  <div class="wrap">
+    <h1 class="page-title">Search</h1>
+    <form action="{{ routes.search_url }}" method="get" role="search" class="search-form">
+      <input type="search" name="q" value="{{ search.terms | escape }}" placeholder="Search icons...">
+      <button type="submit">Search</button>
+    </form>
+
+    {%- if search.performed -%}
+      <p class="page-prose" style="margin-bottom:30px;">{{ search.results_count }} result{% unless search.results_count == 1 %}s{% endunless %} for "{{ search.terms }}"</p>
+
+      {%- if search.results_count > 0 -%}
+        <div class="grid">
+          {%- for item in search.results -%}
+            {%- if item.object_type == 'product' -%}
+              {%- render 'product-card', product: item -%}
+            {%- else -%}
+              <a href="{{ item.url }}" class="card reveal">
+                <div class="card-body" style="padding:24px;">
+                  <h3>{{ item.title }}</h3>
+                </div>
+              </a>
+            {%- endif -%}
+          {%- endfor -%}
+        </div>
+      {%- else -%}
+        <p class="page-prose">No icons matched your search. Try a different term.</p>
+      {%- endif -%}
+    {%- endif -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Main search",
+  "settings": []
+}
+{% endschema %}

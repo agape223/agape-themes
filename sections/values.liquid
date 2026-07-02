@@ -1,0 +1,46 @@
+<section class="section-pad values">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <h2>{{ section.settings.heading }}</h2>
+      <p>{{ section.settings.subheading }}</p>
+    </div>
+    <div class="values-grid">
+      {%- for block in section.blocks -%}
+        <div class="value-item reveal" {{ block.shopify_attributes }}>
+          <h3>{{ block.settings.title }}</h3>
+          <p>{{ block.settings.body }}</p>
+        </div>
+      {%- endfor -%}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Values",
+  "settings": [
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Why shop with Agape" },
+    { "type": "textarea", "id": "subheading", "label": "Subheading", "default": "Three things we won't compromise on, on every icon we list." }
+  ],
+  "blocks": [
+    {
+      "type": "value",
+      "name": "Value",
+      "settings": [
+        { "type": "text", "id": "title", "label": "Title", "default": "Authenticity" },
+        { "type": "textarea", "id": "body", "label": "Body", "default": "Every icon is sourced from a named workshop or artist, with provenance and materials listed in full on the product page." }
+      ]
+    }
+  ],
+  "default": {
+    "blocks": [
+      { "type": "value", "settings": { "title": "Authenticity", "body": "Every icon is sourced from a named workshop or artist, with provenance and materials listed in full on the product page." } },
+      { "type": "value", "settings": { "title": "Blessed on Request", "body": "We can arrange for any icon to be blessed by an Orthodox priest before it ships, at no extra cost." } },
+      { "type": "value", "settings": { "title": "Care for the Journey", "body": "Icons are packed by hand in custom-built cases and arrive fully insured, wherever you are in the world." } }
+    ]
+  },
+  "presets": [
+    { "name": "Values" }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,16 @@
+<section class="page-pad">
+  <div class="wrap">
+    <p class="breadcrumb"><a href="{{ routes.account_url }}">My Account</a> / Addresses</p>
+    <h1 class="page-title">Addresses</h1>
+
+    {%- for address in customer.addresses -%}
+      <div class="value-item" style="margin-bottom:20px;">
+        {{ address | format_address }}
+      </div>
+    {%- endfor -%}
+
+    {%- if customer.addresses.size == 0 -%}
+      <p class="page-prose">You don't have any saved addresses yet.</p>
+    {%- endif -%}
+  </div>
+</section>

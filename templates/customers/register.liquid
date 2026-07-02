@@ -1,0 +1,29 @@
+<section class="page-pad">
+  <div class="wrap" style="max-width:480px;">
+    <h1 class="page-title">Create Account</h1>
+    {%- form 'create_customer' -%}
+      {%- if form.errors -%}
+        <p class="page-prose" style="color:var(--copper);">{{ form.errors | default_errors }}</p>
+      {%- endif -%}
+      <div class="product-form">
+        <div class="form-row">
+          <label for="first_name">First name</label>
+          <input type="text" name="customer[first_name]" id="first_name" style="max-width:none;">
+        </div>
+        <div class="form-row">
+          <label for="last_name">Last name</label>
+          <input type="text" name="customer[last_name]" id="last_name" style="max-width:none;">
+        </div>
+        <div class="form-row">
+          <label for="email">Email</label>
+          <input type="email" name="customer[email]" id="email" required style="max-width:none;">
+        </div>
+        <div class="form-row">
+          <label for="create_password">Password</label>
+          <input type="password" name="customer[password]" id="create_password" required style="max-width:none;">
+        </div>
+        <button type="submit" class="btn-primary">Create Account</button>
+      </div>
+    {%- endform -%}
+  </div>
+</section>

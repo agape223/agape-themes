@@ -1,0 +1,123 @@
+[
+  {
+    "name": "theme_info",
+    "theme_name": "Agape",
+    "theme_version": "1.0.0",
+    "theme_author": "Agape"
+  },
+  {
+    "name": "Logo",
+    "settings": [
+      {
+        "type": "image_picker",
+        "id": "logo",
+        "label": "Logo image",
+        "info": "Defaults to the bundled Agape mark if left empty"
+      },
+      {
+        "type": "range",
+        "id": "logo_height",
+        "min": 24,
+        "max": 80,
+        "step": 2,
+        "unit": "px",
+        "label": "Logo height",
+        "default": 48
+      }
+    ]
+  },
+  {
+    "name": "Colors",
+    "settings": [
+      {
+        "type": "color",
+        "id": "color_bone",
+        "label": "Background (bone)",
+        "default": "#f3efe4"
+      },
+      {
+        "type": "color",
+        "id": "color_bone_deep",
+        "label": "Background (deeper section)",
+        "default": "#ebe4d3"
+      },
+      {
+        "type": "color",
+        "id": "color_ink",
+        "label": "Text (ink)",
+        "default": "#221d15"
+      },
+      {
+        "type": "color",
+        "id": "color_ink_soft",
+        "label": "Text (soft / muted)",
+        "default": "#4a4133"
+      },
+      {
+        "type": "color",
+        "id": "color_indigo",
+        "label": "Primary accent (indigo)",
+        "default": "#26406e"
+      },
+      {
+        "type": "color",
+        "id": "color_indigo_deep",
+        "label": "Primary accent (deep indigo)",
+        "default": "#16284a"
+      },
+      {
+        "type": "color",
+        "id": "color_copper",
+        "label": "Secondary accent (copper)",
+        "default": "#b35f3f"
+      },
+      {
+        "type": "color",
+        "id": "color_gold",
+        "label": "Detail accent (gold)",
+        "default": "#b6904f"
+      }
+    ]
+  },
+  {
+    "name": "Social media",
+    "settings": [
+      {
+        "type": "text",
+        "id": "social_instagram",
+        "label": "Instagram URL"
+      },
+      {
+        "type": "text",
+        "id": "social_facebook",
+        "label": "Facebook URL"
+      },
+      {
+        "type": "text",
+        "id": "social_pinterest",
+        "label": "Pinterest URL"
+      }
+    ]
+  },
+  {
+    "name": "Cart",
+    "settings": [
+      {
+        "type": "select",
+        "id": "cart_type",
+        "label": "Cart type",
+        "options": [
+          {
+            "value": "drawer",
+            "label": "Drawer"
+          },
+          {
+            "value": "page",
+            "label": "Page"
+          }
+        ],
+        "default": "drawer"
+      }
+    ]
+  }
+]

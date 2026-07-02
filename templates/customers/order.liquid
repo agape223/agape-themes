@@ -1,0 +1,25 @@
+<section class="page-pad">
+  <div class="wrap">
+    <p class="breadcrumb"><a href="{{ routes.account_url }}">My Account</a> / Order {{ order.name }}</p>
+    <h1 class="page-title">Order {{ order.name }}</h1>
+    <p class="page-prose" style="margin-bottom:30px;">Placed on {{ order.created_at | date: '%B %d, %Y' }} &middot; {{ order.fulfillment_status_label }}</p>
+
+    <table class="cart-table">
+      <thead><tr><th>Item</th><th>Price</th><th>Qty</th><th>Total</th></tr></thead>
+      <tbody>
+        {%- for line_item in order.line_items -%}
+          <tr>
+            <td>{{ line_item.title }}</td>
+            <td>{{ line_item.price | money }}</td>
+            <td>{{ line_item.quantity }}</td>
+            <td>{{ line_item.final_line_price | money }}</td>
+          </tr>
+        {%- endfor -%}
+      </tbody>
+    </table>
+
+    <div class="cart-summary">
+      <div class="cart-subtotal"><span>Total</span><span>{{ order.total_price | money }}</span></div>
+    </div>
+  </div>
+</section>
